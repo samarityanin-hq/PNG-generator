@@ -5,6 +5,8 @@ import java.awt.image.BufferedImage;
 // Буфер для хранения накопленных цветов
 public class PixelBuffer {
     private static final double COLOR_CHANNEL = 255.0;
+    private static final int RED_SHIFT = 16;
+    private static final int GREEN_SHIFT = 8;
     private final int width;
     private final int height;
     private double[] r;
@@ -69,7 +71,7 @@ public class PixelBuffer {
                 int ig = (int) Math.round(Math.clamp(green, 0, COLOR_CHANNEL));
                 int ib = (int) Math.round(Math.clamp(blue, 0, COLOR_CHANNEL));
 
-                int rgb = (ir << 16) | (ig << 8) | ib;
+                int rgb = (ir << RED_SHIFT) | (ig << GREEN_SHIFT) | ib;
 
                 image.setRGB(x, y, rgb);
             }

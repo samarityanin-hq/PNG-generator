@@ -27,7 +27,7 @@ import org.junit.jupiter.api.Test;
 @DisplayName("MR1. Рендерер")
 class RendererTest {
 
-    private final RawConfig config = ConfigLoader.loadConfig(Path.of("config/chill.example1.json"));
+    private final RawConfig config = ConfigLoader.loadConfig(Path.of("config/chill.example.json"));
 
     @Test
     @DisplayName("Аффинное преобразование считается по формуле на известных числах")

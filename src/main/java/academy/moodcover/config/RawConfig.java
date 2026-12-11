@@ -7,6 +7,13 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
 
 // Конфиг для чтения из json-a
+// можно обойтись без подавления,
+// если допустимо изменять структуру json-a
+// и собрать допустим все по дто-шкам
+// по типу image: {
+//  width, height, output
+// } и тд
+@SuppressWarnings("ParameterNumber")
 public class RawConfig {
     private int width;
     private int height;

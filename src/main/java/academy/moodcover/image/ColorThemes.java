@@ -1,6 +1,9 @@
 package academy.moodcover.image;
 
 // Палитры цветов
+// Сапрес на магические цифры тут очень даже логичен
+// т.к. это конкретные значения разных палитр
+@SuppressWarnings("MagicNumber")
 public enum ColorThemes {
     PASTEL,
     WARM,

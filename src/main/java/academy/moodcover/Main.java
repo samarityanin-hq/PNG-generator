@@ -20,9 +20,9 @@ public final class Main {
 
     public static void main(String[] args) throws IOException {
         LOG.debug("Аргументы запуска: {}", String.join(" ", args));
-        Random random = new Random(25532111231L);
+        Random random = new Random();
 
-        RawConfig config = ConfigLoader.loadConfig(Path.of("config/chill.example1.json"));
+        RawConfig config = ConfigLoader.loadConfig(Path.of("config/chill.example.json"));
         BufferedImage image = FlameRenderer.render(config, random);
         PngWriter.write(image, Path.of(config.getOutput()));
         System.out.println("Картинка сгенерирована в: " + config.getOutput());
