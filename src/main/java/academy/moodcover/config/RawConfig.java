@@ -1,11 +1,12 @@
 package academy.moodcover.config;
 
 import academy.moodcover.transform.AffineParam;
+import academy.moodcover.transform.FlameFunction;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
 
-// Конфиг сделан без requered=true для пресетов в mr2
+// Конфиг для чтения из json-a
 public class RawConfig {
     private int width;
     private int height;

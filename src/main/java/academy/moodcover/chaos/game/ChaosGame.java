@@ -1,19 +1,20 @@
 package academy.moodcover.chaos.game;
 
 import academy.moodcover.config.Config;
-import academy.moodcover.config.FlameFunction;
 import academy.moodcover.image.Palette;
 import academy.moodcover.image.Pixel;
 import academy.moodcover.image.PixelBuffer;
 import academy.moodcover.image.RGB;
 import academy.moodcover.transform.AffineParam;
+import academy.moodcover.transform.FlameFunction;
 import academy.moodcover.transform.Point;
 import academy.moodcover.transform.non.linear.transform.NonLinearTransform;
-
 import java.util.Optional;
 import java.util.Random;
-@SuppressWarnings({"NullAway", "unused", "ImmutableEnumChecker"})
+
+// Основной класс генерации изображения
 public class ChaosGame {
+    private static final int WARM_UP_ITERATIONS = 20;
     private final Config config;
     private final Random random;
     private final double ymin = -1.0;
@@ -22,7 +23,7 @@ public class ChaosGame {
     private final double xmax;
 
     public ChaosGame(Config config, Random random) {
-        if (config == null){
+        if (config == null) {
             throw new IllegalArgumentException("Пустая конфигурация");
         }
         this.config = config;
@@ -32,19 +33,27 @@ public class ChaosGame {
         this.xmax = ymax * aspect;
     }
 
+    // Алгоритм:
+    // Генерируем точку в диапозоне [-1,-1]
+    // Генерируем цветовой индекс [0, 1]
+    // Первые 20 шагов не рисуются и работают как прогрев
     public void run(PixelBuffer buffer) {
-
         Palette palette = new Palette(config.theme());
         Point point = new Point(random.nextDouble(-1, 1), random.nextDouble(-1, 1));
         double colorIndex = random.nextDouble(0, 1);
 
+        // На каждой итерации к точке применяем аффинное преобразование
+        // и далее одно из нелинейных преобразований (у каждого нелин. преобр. есть свой вес -
+        // вероятность его выпадения на каждом шаге)
+        // т.к. цветовые индексы к функциям не были даны,я решил брать рандомно [0, 1].
         for (long i = 0; i < config.iterations(); i++) {
+            double newColorIndex = random.nextDouble(0, 1);
             point = getFuncName().apply(affineTransform().transform(point));
-            colorIndex = (colorIndex + )/2;
+            colorIndex = (colorIndex + newColorIndex) / 2;
             RGB rgb = palette.colorAt(colorIndex);
-            if (i >= 20){
+            if (i >= WARM_UP_ITERATIONS) { // после 20 начинается накопление пикселей в буфер
                 Optional<Pixel> pixel = toPixel(point);
-                if (pixel.isEmpty()){
+                if (pixel.isEmpty()) {
                     continue;
                 }
                 buffer.addColor(pixel.get(), rgb);
@@ -53,14 +62,22 @@ public class ChaosGame {
     }
 
     private Optional<Pixel> toPixel(Point point) {
-        int px = Math.toIntExact(Math.round((point.x() - xmin) / (xmax - xmin) * config.width()));
-        int py = Math.toIntExact(Math.round((point.y() - ymin) / (ymax - ymin) * config.height()));
-        if (!((0 <= px && px < config.width()) && (0 <= py && py < config.height()))){
+        double normalizedX = (point.x() - xmin) / (xmax - xmin);
+        double normalizedY = (point.y() - ymin) / (ymax - ymin);
+
+        if (normalizedX < 0 || normalizedX >= 1 || normalizedY < 0 || normalizedY >= 1) {
             return Optional.empty();
         }
+
+        int px = (int) (normalizedX * config.width());
+        int py = (int) (normalizedY * config.height());
+
         return Optional.of(new Pixel(px, py));
     }
 
+    // подавление добавлено из-за избыточной проверки на null в мапе
+    // метод фабрики гарантирует, что null значения в мапе не будет
+    @SuppressWarnings("NullAway")
     private NonLinearTransform getFuncName() {
         double chance = random.nextDouble(0, 1);
         String name;

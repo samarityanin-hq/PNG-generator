@@ -2,7 +2,9 @@ package academy.moodcover.image;
 
 import java.awt.image.BufferedImage;
 
+// Буфер для хранения накопленных цветов
 public class PixelBuffer {
+    private static final double COLOR_CHANNEL = 255.0;
     private final int width;
     private final int height;
     private double[] r;
@@ -29,7 +31,49 @@ public class PixelBuffer {
     }
 
     public BufferedImage toImage() {
+        BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
 
-        return null;
+        double maxHits = 0;
+
+        for (double hit : alpha) {
+            maxHits = Math.max(maxHits, hit);
+        }
+
+        if (maxHits == 0) {
+            return image;
+        }
+
+        double logMax = Math.log(maxHits);
+
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+
+                int index = y * width + x;
+                double hits = alpha[index];
+
+                if (hits == 0) {
+                    continue;
+                }
+                // Логарифмическая нормализация плотности
+                double brightness = Math.log1p(hits) / logMax;
+                // Усредняем накопленные цвета
+                double red = r[index] / hits;
+                double green = g[index] / hits;
+                double blue = b[index] / hits;
+                // Применяем яркость
+                red *= brightness;
+                green *= brightness;
+                blue *= brightness;
+                // Ограничиваем значения диапазоном 0-255
+                int ir = (int) Math.round(Math.clamp(red, 0, COLOR_CHANNEL));
+                int ig = (int) Math.round(Math.clamp(green, 0, COLOR_CHANNEL));
+                int ib = (int) Math.round(Math.clamp(blue, 0, COLOR_CHANNEL));
+
+                int rgb = (ir << 16) | (ig << 8) | ib;
+
+                image.setRGB(x, y, rgb);
+            }
+        }
+        return image;
     }
 }

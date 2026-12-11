@@ -1,3 +1,3 @@
-package academy.moodcover.config;
+package academy.moodcover.transform;
 
 public record FlameFunction(String name, double weight) {}

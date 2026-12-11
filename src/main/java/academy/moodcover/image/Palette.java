@@ -1,14 +1,14 @@
 package academy.moodcover.image;
 
-import java.util.Arrays;
-
+// Палитрая нужна для перевода цветовой темы в таблицу rgb цветов
 public class Palette {
+    private static final double COLOR_CHANNEL = 255.0;
     private RGB[] table = new RGB[256];
 
     public Palette(ColorThemes theme) {
         int m = theme.getColors().length;
         for (int i = 0; i < table.length; i++) {
-            double t = (double) i / 255.0;
+            double t = (double) i / COLOR_CHANNEL;
             double pos = t * (m - 1);
             double j = Math.floor(pos);
             if (j == m - 1) {
@@ -25,19 +25,16 @@ public class Palette {
                     (int) ((1 - s) * c[rounded].b() + s * c[rounded + 1].b()));
             table[i] = rgb;
         }
-
-        System.out.println(Arrays.toString(table));
     }
-
+    // По цветовому индексу берем нужный цвет на каждом шаге
     public RGB colorAt(double index) {
-        if (index < 0){
+        if (index < 0) {
             index = 0;
         } else if (index > 1) {
             index = 1;
         }
 
-        int k = (int) Math.round(index * 255);
+        int k = (int) Math.round(index * COLOR_CHANNEL);
         return table[k];
     }
-
 }

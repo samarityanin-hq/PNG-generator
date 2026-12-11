@@ -1,4 +1,4 @@
-package academy.moodcover.image;
+package academy.moodcover.render;
 
 import java.awt.image.BufferedImage;
 import java.io.IOException;

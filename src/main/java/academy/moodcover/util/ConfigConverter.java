@@ -1,9 +1,9 @@
 package academy.moodcover.util;
 
 import academy.moodcover.config.Config;
-import academy.moodcover.config.FlameFunction;
 import academy.moodcover.config.RawConfig;
 import academy.moodcover.image.ColorThemes;
+import academy.moodcover.transform.FlameFunction;
 import academy.moodcover.transform.TransformFactory;
 import academy.moodcover.transform.non.linear.transform.NonLinearTransform;
 import java.nio.file.Path;
@@ -15,7 +15,7 @@ import java.util.Map;
 public final class ConfigConverter {
     private ConfigConverter() {}
 
-    public static Config FromRawConfig(RawConfig raw) {
+    public static Config fromRawConfig(RawConfig raw) {
         return new Config(
                 raw.getWidth(),
                 raw.getHeight(),
@@ -33,7 +33,8 @@ public final class ConfigConverter {
     private static Map<String, NonLinearTransform> collectTransforms(List<FlameFunction> functions) {
         Map<String, NonLinearTransform> res = new HashMap<>();
         for (FlameFunction f : functions) {
-            NonLinearTransform transform = TransformFactory.getTransform(f.name());
+            NonLinearTransform transform =
+                    TransformFactory.getTransform(f.name().toLowerCase());
             res.put(transform.getName(), transform);
         }
         return res;
@@ -47,9 +48,8 @@ public final class ConfigConverter {
         }
 
         for (FlameFunction f : functions) {
-            chances.add(new FlameFunction(f.name(), f.weight() / total));
+            chances.add(new FlameFunction(f.name().toLowerCase(), f.weight() / total));
         }
-
         return chances;
     }
 }
