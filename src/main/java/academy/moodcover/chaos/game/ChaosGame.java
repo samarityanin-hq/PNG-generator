@@ -11,9 +11,12 @@ import academy.moodcover.transform.Point;
 import academy.moodcover.transform.non.linear.transform.NonLinearTransform;
 import java.util.Optional;
 import java.util.Random;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 // Основной класс генерации изображения
 public class ChaosGame {
+    private static final Logger LOG = LoggerFactory.getLogger(ChaosGame.class);
     private static final int WARM_UP_ITERATIONS = 20;
     private final Config config;
     private final Random random;
@@ -38,6 +41,7 @@ public class ChaosGame {
     // Генерируем цветовой индекс [0, 1]
     // Первые 20 шагов не рисуются и работают как прогрев
     public void run(PixelBuffer buffer) {
+        LOG.debug("Начало генерации");
         Palette palette = new Palette(config.theme());
         Point point = new Point(random.nextDouble(-1, 1), random.nextDouble(-1, 1));
         double colorIndex = random.nextDouble(0, 1);
@@ -53,12 +57,13 @@ public class ChaosGame {
             RGB rgb = palette.colorAt(colorIndex);
             if (i >= WARM_UP_ITERATIONS) { // после 20 начинается накопление пикселей в буфер
                 Optional<Pixel> pixel = toPixel(point);
-                if (pixel.isEmpty()) {
-                    continue;
-                }
-                buffer.addColor(pixel.get(), rgb);
+                pixel.ifPresent(value -> buffer.addColor(value, rgb));
+            }
+            if (i >= config.iterations() / 2) {
+                LOG.debug("Завершено 50% генерации");
             }
         }
+        LOG.debug("Генерация завершена");
     }
 
     private Optional<Pixel> toPixel(Point point) {

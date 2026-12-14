@@ -1,39 +1,67 @@
 package academy.moodcover.config;
 
 import academy.moodcover.config.exceptions.ConfigValidationException;
+import academy.moodcover.image.ColorThemes;
+import academy.moodcover.transform.AffineParam;
 import academy.moodcover.transform.FlameFunction;
 import academy.moodcover.transform.TransformFactory;
 import java.util.List;
+import java.util.Locale;
+import org.jspecify.annotations.Nullable;
 
 public final class ConfigValidator {
     private ConfigValidator() {}
 
-    public static void validate(RawConfig rawConfig) {
-        checkNullConfig(rawConfig);
-        checkSize(rawConfig);
-        checkIteration(rawConfig);
-        checkOutput(rawConfig.getOutput());
-        checkTransformations(rawConfig.getFunctions());
-        checkWeights(rawConfig.getFunctions());
+    public static void validate(@Nullable Config config) {
+        Config checked = checkNullConfig(config);
+        checkSize(checked);
+        checkIteration(checked);
+        checkThreads(checked.threads());
+        checkAffineParams(checked.affineParams());
+        checkOutput(checked.output().toString());
     }
 
-    private static void checkNullConfig(RawConfig rawConfig) {
-        if (rawConfig == null) {
+    private static Config checkNullConfig(@Nullable Config config) {
+        if (config == null) {
             throw new ConfigValidationException("Конфигурация пуста");
         }
+        return config;
     }
 
-    private static void checkSize(RawConfig rawConfig) {
-        if (rawConfig.getWidth() <= 0 || rawConfig.getHeight() <= 0) {
+    private static void checkSize(Config config) {
+        if (config.width() <= 0 || config.height() <= 0) {
             throw new ConfigValidationException(String.format(
-                    "Error: Размеры картинкы должны быть > 0, сейчас: w: %d, h: %d",
-                    rawConfig.getWidth(), rawConfig.getHeight()));
+                    "Размеры должны быть > 0, сейчас width=%d, height=%d", config.width(), config.height()));
         }
     }
 
-    private static void checkIteration(RawConfig rawConfig) {
-        if (rawConfig.getIterations() <= 0) {
-            throw new ConfigValidationException("Колличество итераций должно быть больше 0");
+    private static void checkIteration(Config config) {
+        if (config.iterations() <= 0) {
+            throw new ConfigValidationException("Количество итераций (iterations) должно быть больше 0");
+        }
+    }
+
+    private static void checkThreads(int threads) {
+        if (threads <= 0) {
+            throw new ConfigValidationException("Количество потоков (threads) должно быть больше 0");
+        }
+    }
+
+    private static void checkAffineParams(List<AffineParam> params) {
+        if (params.isEmpty()) {
+            throw new ConfigValidationException("Список affineParams пуст");
+        }
+        for (AffineParam p : params) {
+            if (p == null
+                    || !Double.isFinite(p.a())
+                    || !Double.isFinite(p.b())
+                    || !Double.isFinite(p.c())
+                    || !Double.isFinite(p.d())
+                    || !Double.isFinite(p.e())
+                    || !Double.isFinite(p.f())) {
+                throw new ConfigValidationException(
+                        "Каждый элемент affineParams должен содержать шесть конечных чисел");
+            }
         }
     }
 
@@ -43,22 +71,51 @@ public final class ConfigValidator {
         }
     }
 
+    static void validateFunctions(List<FlameFunction> functions) {
+        checkTransformations(functions);
+        checkWeights(functions);
+    }
+
     private static void checkTransformations(List<FlameFunction> functions) {
         if (functions.isEmpty()) {
-            throw new ConfigValidationException("Cписок функций пуст");
+            throw new ConfigValidationException("Список функций (functions) пуст");
         }
         for (FlameFunction f : functions) {
-            if (!TransformFactory.isSupported(f.name().toLowerCase())) {
+            if (f == null || f.name() == null || f.name().isBlank()) {
+                throw new ConfigValidationException("Не указано имя трансформации в functions");
+            }
+            if (!TransformFactory.isSupported(f.name().toLowerCase(Locale.ROOT))) {
                 throw new ConfigValidationException("Неподдерживаемая нелинейная функция: " + f.name());
             }
         }
     }
 
     private static void checkWeights(List<FlameFunction> functions) {
+        double total = 0;
         for (FlameFunction f : functions) {
-            if (f.weight() < 0) {
-                throw new ConfigValidationException("Веса функция должны быть положительный: " + f.weight());
+            if (!Double.isFinite(f.weight()) || f.weight() <= 0) {
+                throw new ConfigValidationException("Вес функции " + f.name() + " должен быть конечным и больше 0");
             }
+            total += f.weight();
+        }
+        if (!Double.isFinite(total)) {
+            throw new ConfigValidationException("Слишком большая сумма весов функций");
+        }
+    }
+
+    static Preset checkPreset(String preset) {
+        try {
+            return Preset.fromName(preset);
+        } catch (IllegalArgumentException e) {
+            throw new ConfigValidationException("Неизвестный пресет: " + preset);
+        }
+    }
+
+    static ColorThemes checkPalette(String palette) {
+        try {
+            return ColorThemes.fromName(palette);
+        } catch (IllegalArgumentException e) {
+            throw new ConfigValidationException("Неизвестная палитра: " + palette);
         }
     }
 }

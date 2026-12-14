@@ -8,7 +8,7 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 
-// Конфиг для пресетов и более удобной работы в будущем
+// Конфиг для более удобной работы
 public record Config(
         int width,
         int height,

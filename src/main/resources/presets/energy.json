@@ -1,0 +1,20 @@
+{
+  "width": 1600,
+  "height": 1000,
+  "iterations": 2500000,
+  "palette": "cold",
+  "functions": [
+    { "name": "swirl", "weight": 0.42 },
+    { "name": "spiral", "weight": 0.21 },
+    { "name": "spherical", "weight": 0.12 },
+    { "name": "horseshoe", "weight": 0.10 },
+    { "name": "sinusoidal", "weight": 0.08 },
+    { "name": "heart", "weight": 0.04 },
+    { "name": "handkerchief", "weight": 0.03 }
+  ],
+  "affineParams": [
+    { "a": 0.55, "b": -0.48, "c": 0.42, "d": 0.48, "e": 0.55, "f": -0.22 },
+    { "a": -0.44, "b": 0.38, "c": -0.57, "d": 0.38, "e": 0.44, "f": 0.28 },
+    { "a": 0.48, "b": 0.2, "c": 0.08, "d": -0.2, "e": 0.48, "f": 0.54 }
+  ]
+}

@@ -1,9 +1,12 @@
 package academy.moodcover.image;
 
 import java.awt.image.BufferedImage;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 // Буфер для хранения накопленных цветов
 public class PixelBuffer {
+    private static final Logger LOG = LoggerFactory.getLogger(PixelBuffer.class);
     private static final double COLOR_CHANNEL = 255.0;
     private static final int RED_SHIFT = 16;
     private static final int GREEN_SHIFT = 8;
@@ -33,6 +36,7 @@ public class PixelBuffer {
     }
 
     public BufferedImage toImage() {
+        LOG.debug("Начало сборки изображения по пикселям");
         BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
 
         double maxHits = 0;
@@ -76,6 +80,7 @@ public class PixelBuffer {
                 image.setRGB(x, y, rgb);
             }
         }
+        LOG.debug("Конец сборки изображения");
         return image;
     }
 }

@@ -3,7 +3,9 @@ package academy.moodcover.mandatory.mr1;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import academy.moodcover.config.Config;
 import academy.moodcover.config.ConfigLoader;
+import academy.moodcover.config.ConfigResolver;
 import academy.moodcover.config.RawConfig;
 import academy.moodcover.render.FlameRenderer;
 import academy.moodcover.transform.AffineParam;
@@ -27,7 +29,8 @@ import org.junit.jupiter.api.Test;
 @DisplayName("MR1. Рендерер")
 class RendererTest {
 
-    private final RawConfig config = ConfigLoader.loadConfig(Path.of("config/chill.example.json"));
+    private final Config config =
+            ConfigResolver.resolve(new RawConfig(), ConfigLoader.loadConfig(Path.of("config/chill.example.json")));
 
     @Test
     @DisplayName("Аффинное преобразование считается по формуле на известных числах")
@@ -35,7 +38,7 @@ class RendererTest {
         List<Point> correctPoints = List.of(new Point(0.0, 0.0), new Point(0.2, -0.1), new Point(-0.2, 0.1));
         Point firstPoint = new Point(0, 0);
         for (int i = 0; i < correctPoints.size(); i++) {
-            AffineParam param = config.getAffineParams().get(i);
+            AffineParam param = config.affineParams().get(i);
             assertThat(param.transform(firstPoint)).isEqualTo(correctPoints.get(i));
         }
     }
@@ -76,8 +79,8 @@ class RendererTest {
 
         assertThat(image).isNotNull();
         assertThat(image.getRaster().getDataBuffer().getSize()).isNotZero();
-        assertThat(image.getWidth()).isEqualTo(config.getWidth());
-        assertThat(image.getHeight()).isEqualTo(config.getHeight());
+        assertThat(image.getWidth()).isEqualTo(config.width());
+        assertThat(image.getHeight()).isEqualTo(config.height());
     }
 
     @Test

@@ -32,7 +32,7 @@ mood-cover --width 1920 --height 1080 --iterations 2500 --seed 42 --output resul
 - сохранение в PNG.
 
 ```text
-render(rawConfig, random) -> Image
+render(config, random) -> Image
 ```
 
 Аффинное преобразование — шесть чисел `a,b,c,d,e,f`:
@@ -57,11 +57,11 @@ PNG пишется стандартным `javax.imageio.ImageIO` — отдел
 
 ```text
 mood-cover --seed 32 --iterations 5000 --functions swirl:1.0,horseshoe:0.8 --threads 1 --output result.png
-mood-cover --rawConfig rawConfig.json
+mood-cover --config config.json
 ```
 
 CLI-параметры: `--width`, `--height`, `--iterations`, `--output`, `--threads`,
-`--seed`, `--functions`, `--affine-params`, `--rawConfig`, `--preset`, `--palette`.
+`--seed`, `--functions`, `--affine-params`, `--config`, `--preset`, `--palette`.
 
 - **пресеты настроения** (`chill`, `energy`, `focus`, `party`) задают набор
   трансформаций, палитру, итерации, размеры;
@@ -73,7 +73,7 @@ CLI-параметры: `--width`, `--height`, `--iterations`, `--output`, `--th
 Дефолты: `1920x1080`, `iterations = 2500`, `threads = 1`, `seed = 5`,
 `preset = chill`, `palette = warm`, `output = result.png`.
 
-Пример конфига лежит в `rawConfig/chill.example.json`.
+Пример конфига лежит в `config/chill.example.json`.
 
 ---
 
@@ -86,7 +86,7 @@ CLI-параметры: `--width`, `--height`, `--iterations`, `--output`, `--th
 - benchmark-режим со сравнением 1, 2, 4 и 8 потоков:
 
 ```text
-mood-cover benchmark --rawConfig rawConfig.json --threads 1,2,4,8 --output benchmark.md
+mood-cover benchmark --config config.json --threads 1,2,4,8 --output benchmark.md
 ```
 
 Отчёт (Markdown, JSON или текст) содержит конфиг, seed, время для каждого числа

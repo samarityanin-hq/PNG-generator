@@ -5,6 +5,7 @@ import academy.moodcover.transform.FlameFunction;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
+import org.jspecify.annotations.Nullable;
 
 // Конфиг для чтения из json-a
 // можно обойтись без подавления,
@@ -13,31 +14,33 @@ import java.util.List;
 // по типу image: {
 //  width, height, output
 // } и тд
-@SuppressWarnings("ParameterNumber")
+@SuppressWarnings({"ParameterNumber"})
 public class RawConfig {
-    private int width;
-    private int height;
-    private long iterations;
-    private long seed;
-    private int threads;
-    private String output;
-    private String preset;
-    private String palette;
-    private List<FlameFunction> functions;
-    private List<AffineParam> affineParams;
+    private @Nullable Integer width;
+    private @Nullable Integer height;
+    private @Nullable Long iterations;
+    private @Nullable Long seed;
+    private @Nullable Integer threads;
+    private @Nullable String output;
+    private @Nullable String preset;
+    private @Nullable String palette;
+    private @Nullable List<FlameFunction> functions;
+    private @Nullable List<AffineParam> affineParams;
+
+    public RawConfig() {}
 
     @JsonCreator
     public RawConfig(
-            @JsonProperty(value = "width") Integer width,
-            @JsonProperty(value = "height") Integer height,
-            @JsonProperty(value = "iterations") Long iterations,
-            @JsonProperty(value = "seed") Long seed,
-            @JsonProperty(value = "threads") Integer threads,
-            @JsonProperty(value = "output") String output,
-            @JsonProperty(value = "preset") String preset,
-            @JsonProperty(value = "palette") String palette,
-            @JsonProperty(value = "functions") List<FlameFunction> functions,
-            @JsonProperty(value = "affineParams") List<AffineParam> affineParams) {
+            @JsonProperty(value = "width") @Nullable Integer width,
+            @JsonProperty(value = "height") @Nullable Integer height,
+            @JsonProperty(value = "iterations") @Nullable Long iterations,
+            @JsonProperty(value = "seed") @Nullable Long seed,
+            @JsonProperty(value = "threads") @Nullable Integer threads,
+            @JsonProperty(value = "output") @Nullable String output,
+            @JsonProperty(value = "preset") @Nullable String preset,
+            @JsonProperty(value = "palette") @Nullable String palette,
+            @JsonProperty(value = "functions") @Nullable List<FlameFunction> functions,
+            @JsonProperty(value = "affineParams") @Nullable List<AffineParam> affineParams) {
 
         this.width = width;
         this.height = height;
@@ -51,83 +54,93 @@ public class RawConfig {
         this.affineParams = affineParams;
     }
 
-    public int getWidth() {
+    @Nullable
+    public Integer getWidth() {
         return width;
     }
 
-    public int getHeight() {
+    @Nullable
+    public Integer getHeight() {
         return height;
     }
 
-    public long getIterations() {
+    @Nullable
+    public Long getIterations() {
         return iterations;
     }
 
-    public long getSeed() {
+    @Nullable
+    public Long getSeed() {
         return seed;
     }
 
-    public int getThreads() {
+    @Nullable
+    public Integer getThreads() {
         return threads;
     }
 
+    @Nullable
     public String getOutput() {
         return output;
     }
 
+    @Nullable
     public String getPreset() {
         return preset;
     }
 
+    @Nullable
     public String getPalette() {
         return palette;
     }
 
+    @Nullable
     public List<FlameFunction> getFunctions() {
         return functions;
     }
 
+    @Nullable
     public List<AffineParam> getAffineParams() {
         return affineParams;
     }
 
-    public void setWidth(int width) {
+    public void setWidth(@Nullable Integer width) {
         this.width = width;
     }
 
-    public void setHeight(int height) {
+    public void setHeight(@Nullable Integer height) {
         this.height = height;
     }
 
-    public void setIterations(int iterations) {
+    public void setIterations(@Nullable Long iterations) {
         this.iterations = iterations;
     }
 
-    public void setSeed(long seed) {
+    public void setSeed(@Nullable Long seed) {
         this.seed = seed;
     }
 
-    public void setThreads(int threads) {
+    public void setThreads(@Nullable Integer threads) {
         this.threads = threads;
     }
 
-    public void setOutput(String output) {
+    public void setOutput(@Nullable String output) {
         this.output = output;
     }
 
-    public void setPreset(String preset) {
+    public void setPreset(@Nullable String preset) {
         this.preset = preset;
     }
 
-    public void setFunctions(List<FlameFunction> functions) {
+    public void setFunctions(@Nullable List<FlameFunction> functions) {
         this.functions = functions;
     }
 
-    public void setPalette(String palette) {
+    public void setPalette(@Nullable String palette) {
         this.palette = palette;
     }
 
-    public void setAffineParams(List<AffineParam> affineParams) {
+    public void setAffineParams(@Nullable List<AffineParam> affineParams) {
         this.affineParams = affineParams;
     }
 }
