@@ -36,7 +36,7 @@ public class PixelBuffer {
     }
 
     public BufferedImage toImage() {
-        LOG.debug("Начало сборки изображения по пикселям");
+        LOG.info("Начало сборки изображения по пикселям");
         BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
 
         double maxHits = 0;
@@ -80,7 +80,7 @@ public class PixelBuffer {
                 image.setRGB(x, y, rgb);
             }
         }
-        LOG.debug("Конец сборки изображения");
+        LOG.info("Конец сборки изображения");
         return image;
     }
 }

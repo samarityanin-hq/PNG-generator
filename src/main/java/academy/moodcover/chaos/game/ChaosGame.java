@@ -41,7 +41,7 @@ public class ChaosGame {
     // Генерируем цветовой индекс [0, 1]
     // Первые 20 шагов не рисуются и работают как прогрев
     public void run(PixelBuffer buffer) {
-        LOG.debug("Начало генерации");
+        LOG.info("Начало генерации");
         Palette palette = new Palette(config.theme());
         Point point = new Point(random.nextDouble(-1, 1), random.nextDouble(-1, 1));
         double colorIndex = random.nextDouble(0, 1);
@@ -59,11 +59,11 @@ public class ChaosGame {
                 Optional<Pixel> pixel = toPixel(point);
                 pixel.ifPresent(value -> buffer.addColor(value, rgb));
             }
-            if (i >= config.iterations() / 2) {
-                LOG.debug("Завершено 50% генерации");
+            if (i == config.iterations() / 2) {
+                LOG.info("Завершено 50% генерации");
             }
         }
-        LOG.debug("Генерация завершена");
+        LOG.info("Генерация завершена");
     }
 
     private Optional<Pixel> toPixel(Point point) {

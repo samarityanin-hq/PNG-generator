@@ -50,7 +50,7 @@ public final class ConfigLoader {
                 throw new ConfigLoadException("Ожидается JSON-объект конфигурации");
             }
 
-            LOG.debug("Конфигурация успешно загружена");
+            LOG.info("Конфигурация успешно загружена");
             return config;
 
         } catch (InvalidPathException e) {

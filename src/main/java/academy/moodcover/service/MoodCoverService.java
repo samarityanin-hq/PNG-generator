@@ -29,8 +29,8 @@ public final class MoodCoverService {
             LOG.error("Не удалось сохранить PNG в {}: {}", config.output(), e.getMessage());
             return ERROR_EXIT_CODE;
         }
-        System.out.println("Изображение сохранено в " + config.output());
-        LOG.debug(
+        LOG.info("Изображение сохранено в {}", config.output());
+        LOG.info(
                 "Генерация завершена. Seed: {}, итераций: {}, пресет: {}",
                 config.seed(),
                 config.iterations(),
