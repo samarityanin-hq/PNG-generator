@@ -1,0 +1,14 @@
+{
+  "width": 1200,
+  "height": 1200,
+  "iterations": 3000000,
+  "palette": "pastel",
+  "functions": [
+    { "name": "handkerchief", "weight": 0.85 },
+    { "name": "sinusoidal", "weight": 0.15 }
+  ],
+  "affineParams": [
+    { "a": 0.56, "b": -0.32, "c": 0.37, "d": 0.32, "e": 0.56, "f": -0.29 },
+    { "a": 0.56, "b": 0.32, "c": -0.37, "d": -0.32, "e": 0.56, "f": 0.29 }
+  ]
+}

@@ -151,7 +151,9 @@ class ConfigTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"chill", "party", "energy", "focus"})
+    @ValueSource(
+            strings = {"chill", "party", "energy", "focus", "vortex", "bloom", "silk", "pulse", "orbit", "flare", "echo"
+            })
     void builtInPresetsAreComplete(String name) {
         RawConfig cli = new RawConfig();
         cli.setPreset(name);

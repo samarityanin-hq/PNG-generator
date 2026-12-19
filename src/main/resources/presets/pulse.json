@@ -1,0 +1,14 @@
+{
+  "width": 1200,
+  "height": 1200,
+  "iterations": 3000000,
+  "palette": "cold",
+  "functions": [
+    { "name": "sinusoidal", "weight": 0.90 },
+    { "name": "swirl", "weight": 0.10 }
+  ],
+  "affineParams": [
+    { "a": 0.61, "b": -0.35, "c": 0.42, "d": 0.35, "e": 0.61, "f": 0.22 },
+    { "a": 0.61, "b": 0.35, "c": -0.42, "d": -0.35, "e": 0.61, "f": -0.22 }
+  ]
+}

@@ -6,16 +6,23 @@ public enum Preset {
     CHILL,
     ENERGY,
     FOCUS,
-    PARTY;
+    PARTY,
+    VORTEX,
+    BLOOM,
+    SILK,
+    PULSE,
+    ORBIT,
+    FLARE,
+    ECHO;
 
     public String getResourcePath() {
         return "/presets/" + name().toLowerCase(Locale.ROOT) + ".json";
     }
 
     public static Preset fromName(String name) {
-        String normalized = name.toLowerCase();
+        String normalized = name.toLowerCase(Locale.ROOT);
         for (Preset preset : Preset.values()) {
-            if (normalized.equals(preset.name().toLowerCase())) {
+            if (normalized.equals(preset.name().toLowerCase(Locale.ROOT))) {
                 return preset;
             }
         }

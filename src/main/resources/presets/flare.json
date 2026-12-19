@@ -1,0 +1,15 @@
+{
+  "width": 1200,
+  "height": 1200,
+  "iterations": 3000000,
+  "palette": "warm",
+  "functions": [
+    { "name": "spiral", "weight": 0.75 },
+    { "name": "horseshoe", "weight": 0.15 },
+    { "name": "sinusoidal", "weight": 0.10 }
+  ],
+  "affineParams": [
+    { "a": 0.82, "b": -0.28, "c": -0.75, "d": 0.28, "e": 0.82, "f": -1.29 },
+    { "a": 0.74, "b": 0.34, "c": 0.35, "d": -0.34, "e": 0.74, "f": -1.44 }
+  ]
+}
