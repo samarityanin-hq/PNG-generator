@@ -35,7 +35,7 @@ class ReportTest {
     void formattedReportsShowSpeedupAndPaths(String extension) throws IOException {
         String report = ReportFactory.toReport(ReportFormat.fromName(extension)).render(sample);
         assertThat(report)
-                .contains("42", "cover.png", "1.00", "2.50", extension.equals("html") ? "a&amp;b.json" : "a&b.json");
+                .contains("42", "cover.png", "1.00", "2.50", "html".equals(extension) ? "a&amp;b.json" : "a&b.json");
     }
 
     @ParameterizedTest
