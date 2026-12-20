@@ -17,7 +17,9 @@ public final class Cli {
     private Cli() {}
 
     public static CommandLine create(PrintStream err) {
-        CommandLine cli = new CommandLine(new ConfigCommands());
+        CommandLine cli = new CommandLine(new GenerateCommands());
+        cli.addSubcommand("batch", new BatchCommands());
+        cli.addSubcommand("benchmark", new BenchmarkCommands());
         cli.setErr(new PrintWriter(new BufferedWriter(new OutputStreamWriter(err, UTF_8)), true));
         cli.setExecutionExceptionHandler(Cli::handleExceptions);
         return cli;

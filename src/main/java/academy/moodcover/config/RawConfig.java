@@ -24,6 +24,8 @@ public class RawConfig {
     private @Nullable String output;
     private @Nullable String preset;
     private @Nullable String palette;
+    private @Nullable Double gamma;
+    private @Nullable Integer symLevel;
     private @Nullable List<FlameFunction> functions;
     private @Nullable List<AffineParam> affineParams;
 
@@ -40,7 +42,9 @@ public class RawConfig {
             @JsonProperty(value = "preset") @Nullable String preset,
             @JsonProperty(value = "palette") @Nullable String palette,
             @JsonProperty(value = "functions") @Nullable List<FlameFunction> functions,
-            @JsonProperty(value = "affineParams") @Nullable List<AffineParam> affineParams) {
+            @JsonProperty(value = "affineParams") @Nullable List<AffineParam> affineParams,
+            @JsonProperty(value = "gamma") @Nullable Double gamma,
+            @JsonProperty(value = "symLevel") @Nullable Integer symLevel) {
 
         this.width = width;
         this.height = height;
@@ -52,6 +56,8 @@ public class RawConfig {
         this.palette = palette;
         this.functions = functions;
         this.affineParams = affineParams;
+        this.gamma = gamma;
+        this.symLevel = symLevel;
     }
 
     @Nullable
@@ -104,6 +110,16 @@ public class RawConfig {
         return affineParams;
     }
 
+    @Nullable
+    public Double getGamma() {
+        return gamma;
+    }
+
+    @Nullable
+    public Integer getSymLevel() {
+        return symLevel;
+    }
+
     public void setWidth(@Nullable Integer width) {
         this.width = width;
     }
@@ -142,5 +158,13 @@ public class RawConfig {
 
     public void setAffineParams(@Nullable List<AffineParam> affineParams) {
         this.affineParams = affineParams;
+    }
+
+    public void setGamma(@Nullable Double gamma) {
+        this.gamma = gamma;
+    }
+
+    public void setSymLevel(@Nullable Integer symLevel) {
+        this.symLevel = symLevel;
     }
 }

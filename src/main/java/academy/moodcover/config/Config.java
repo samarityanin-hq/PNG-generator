@@ -15,6 +15,8 @@ public record Config(
         long iterations,
         long seed,
         int threads,
+        double gamma,
+        int symLevel,
         Path output,
         String preset,
         ColorThemes theme,

@@ -26,6 +26,8 @@ public final class ConfigResolver {
                 firstNonNull(cli.getIterations(), json.getIterations(), presetConfig.getIterations()),
                 firstNonNull(cli.getSeed(), json.getSeed(), Defaults.SEED),
                 firstNonNull(cli.getThreads(), json.getThreads(), Defaults.THREADS),
+                firstNonNull(cli.getGamma(), json.getGamma(), Defaults.GAMMA),
+                firstNonNull(cli.getSymLevel(), json.getSymLevel(), Defaults.SYMMETRY_LEVEL),
                 Path.of(firstNonNull(cli.getOutput(), json.getOutput(), Defaults.OUTPUT)),
                 preset.name().toLowerCase(Locale.ROOT),
                 ConfigValidator.checkPalette(

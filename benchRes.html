@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mood Cover · Скорость рендера</title>
+<style>
+  body {margin:auto;max-width:760px;padding:5vh 4vw;background:#10131c;color:#edf0fa;
+        font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  header {color:#b1a3ff;letter-spacing:.14em;font-size:.8rem;font-weight:700}
+  h1 {font-size:clamp(1.7rem,5vw,2.7rem);margin:.3em 0}
+  strong {color:#6be4c4;font-size:1.6rem}
+  table {border-collapse:collapse;width:100%;background:#191e2c;margin:2rem 0}
+  th,td {padding:.8rem;text-align:right;border-bottom:1px solid #30364a}
+  th:first-child {text-align:left}
+  thead,dt {color:#b9c1d6;font-size:.9rem}
+  .best {background:#143631;color:#6be4c4}
+  meter {width:clamp(3rem,20vw,14rem);margin-right:.6em;vertical-align:middle}
+  dl {display:grid;grid-template-columns:auto 1fr;gap:.6rem 1rem}
+  dd {margin:0;overflow-wrap:anywhere;font-family:monospace}
+  @media(max-width:500px) {th,td {padding:.55rem .3rem} meter {display:none}}
+</style>
+<main>
+  <header>MOOD COVER / BENCHMARK</header>
+  <h1>Скорость рендера</h1>
+  <p><strong>3.33×</strong> · Лучшее ускорение относительно одного потока</p>
+  <table>
+    <thead><tr><th>Потоки</th><th>Время, мс</th><th>Ускорение</th></tr></thead>
+    <tbody><tr class="">
+  <th scope="row">1</th><td>3993.416</td>
+  <td><meter min="0" max="3.329328" value="1.000000"></meter> 1.00×</td>
+</tr>
+<tr class="">
+  <th scope="row">2</th><td>2396.257</td>
+  <td><meter min="0" max="3.329328" value="1.666523"></meter> 1.67×</td>
+</tr>
+<tr class="">
+  <th scope="row">4</th><td>1541.212</td>
+  <td><meter min="0" max="3.329328" value="2.591088"></meter> 2.59×</td>
+</tr>
+<tr class="">
+  <th scope="row">8</th><td>1236.476</td>
+  <td><meter min="0" max="3.329328" value="3.229675"></meter> 3.23×</td>
+</tr>
+<tr class="best">
+  <th scope="row">12</th><td>1199.466</td>
+  <td><meter min="0" max="3.329328" value="3.329328"></meter> 3.33×</td>
+</tr>
+<tr class="">
+  <th scope="row">16</th><td>1337.684</td>
+  <td><meter min="0" max="3.329328" value="2.985321"></meter> 2.99×</td>
+</tr>
+</tbody>
+  </table>
+  <dl>
+    <dt>Конфигурация</dt><dd>config/chill.example1.json</dd>
+    <dt>Seed</dt><dd>13548465632132</dd>
+    <dt>PNG</dt><dd>result.png</dd>
+  </dl>
+</main>
+</html>

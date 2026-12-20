@@ -14,8 +14,8 @@ import org.jspecify.annotations.Nullable;
 import picocli.CommandLine;
 import picocli.CommandLine.Option;
 
-@CommandLine.Command(name = "mood-cover", description = "параметры утилиты", mixinStandardHelpOptions = true)
-public class ConfigCommands implements Callable<Integer> {
+@CommandLine.Command(description = "параметры утилиты", mixinStandardHelpOptions = true)
+public class GenerateCommands implements Callable<Integer> {
 
     @Option(
             names = {"-w", "--width"},
@@ -72,6 +72,16 @@ public class ConfigCommands implements Callable<Integer> {
     @Option(names = "--palette", description = "Пресеты палитр")
     private @Nullable String palette;
 
+    @Option(
+            names = {"-g", "--gamma"},
+            description = "Уровень гамма коррекции")
+    private @Nullable Double gamma;
+
+    @Option(
+            names = {"-al", "--assymetry-level"},
+            description = "Уровень гамма коррекции")
+    private @Nullable Integer symLevel;
+
     @Override
     public Integer call() {
         RawConfig json = configPath == null ? new RawConfig() : ConfigLoader.loadConfig(Path.of(configPath));
@@ -82,6 +92,17 @@ public class ConfigCommands implements Callable<Integer> {
 
     public RawConfig toRawConfig() {
         return new RawConfig(
-                width, height, iterations, seed, threads, output, preset, palette, functions, affineParams);
+                width,
+                height,
+                iterations,
+                seed,
+                threads,
+                output,
+                preset,
+                palette,
+                functions,
+                affineParams,
+                gamma,
+                symLevel);
     }
 }

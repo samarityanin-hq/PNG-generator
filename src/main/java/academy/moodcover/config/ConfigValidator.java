@@ -17,6 +17,9 @@ public final class ConfigValidator {
         checkSize(checked);
         checkIteration(checked);
         checkThreads(checked.threads());
+        checkGamma(checked.gamma());
+        checkSymmetryLevel(checked.symLevel());
+        checkAffineParams(checked.affineParams());
         checkOutput(checked.output().toString());
     }
 
@@ -49,7 +52,19 @@ public final class ConfigValidator {
         }
     }
 
-    static void checkAffineParams(List<AffineParam> params) {
+    private static void checkGamma(double gamma) {
+        if (!Double.isFinite(gamma) || gamma <= 0) {
+            throw new ConfigValidationException("Гамма (gamma) должна быть конечным числом больше 0");
+        }
+    }
+
+    private static void checkSymmetryLevel(int symLevel) {
+        if (symLevel < 1) {
+            throw new ConfigValidationException("Уровень симметрии (symLevel) должен быть не меньше 1");
+        }
+    }
+
+    private static void checkAffineParams(List<AffineParam> params) {
         if (params.isEmpty()) {
             throw new ConfigValidationException("Список affineParams пуст");
         }

@@ -9,6 +9,7 @@ import academy.moodcover.transform.AffineParam;
 import academy.moodcover.transform.FlameFunction;
 import academy.moodcover.transform.Point;
 import academy.moodcover.transform.non.linear.transform.NonLinearTransform;
+import academy.moodcover.util.Symmetry;
 import java.util.Optional;
 import java.util.Random;
 import org.slf4j.Logger;
@@ -24,6 +25,7 @@ public class ChaosGame {
     private final double ymax = 1.0;
     private final double xmin;
     private final double xmax;
+    private final Symmetry symmetry;
 
     public ChaosGame(Config config, Random random) {
         if (config == null) {
@@ -34,14 +36,16 @@ public class ChaosGame {
         double aspect = (double) config.width() / config.height();
         this.xmin = ymin * aspect;
         this.xmax = ymax * aspect;
+        this.symmetry = new Symmetry(config.symLevel());
     }
 
     // Алгоритм:
     // Генерируем точку в диапазоне [-1, 1)
     // Генерируем цветовой индекс [0, 1]
     // Первые 20 шагов не рисуются и работают как прогрев
-    public void run(PixelBuffer buffer) {
+    public void run(PixelBuffer buffer, long iterations) {
         LOG.info("Начало генерации");
+        LOG.info("Текущий поток: {}", Thread.currentThread().getName());
         Palette palette = new Palette(config.theme());
         Point point = randomPoint();
         double colorIndex = random.nextDouble(0, 1);
@@ -50,7 +54,7 @@ public class ChaosGame {
         // и далее одно из нелинейных преобразований (у каждого нелин. преобр. есть свой вес -
         // вероятность его выпадения на каждом шаге)
         // т.к. цветовые индексы к функциям не были даны,я решил брать рандомно [0, 1].
-        for (long i = -WARM_UP_ITERATIONS; i < config.iterations(); i++) {
+        for (long i = -WARM_UP_ITERATIONS; i < iterations; i++) {
             double newColorIndex = random.nextDouble(0, 1);
             point = getFuncName().apply(affineTransform().transform(point));
             colorIndex = (colorIndex + newColorIndex) / 2;
@@ -58,14 +62,18 @@ public class ChaosGame {
                 point = randomPoint();
             } else if (i >= 0) {
                 RGB rgb = palette.colorAt(colorIndex);
-                Optional<Pixel> pixel = toPixel(point);
-                pixel.ifPresent(value -> buffer.addColor(value, rgb));
+                toPixel(point).ifPresent(pixel -> buffer.addColor(pixel, rgb));
+
+                for (int j = 1; j < symmetry.level(); j++) {
+                    Point rotated = symmetry.rotate(point, j);
+                    toPixel(rotated).ifPresent(pixel -> buffer.addColor(pixel, rgb));
+                }
             }
-            if (i == config.iterations() / 2) {
+            if (i == iterations / 2) {
                 LOG.info("Завершено 50% генерации");
             }
         }
-        LOG.info("Генерация завершена");
+        LOG.info("Завершили генерацию в потоке: {}", Thread.currentThread().getName());
     }
 
     private Point randomPoint() {

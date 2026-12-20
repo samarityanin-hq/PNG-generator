@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import academy.moodcover.cli.Cli;
-import academy.moodcover.cli.ConfigCommands;
+import academy.moodcover.cli.GenerateCommands;
 import academy.moodcover.config.Config;
 import academy.moodcover.config.ConfigLoader;
 import academy.moodcover.config.ConfigResolver;
@@ -130,7 +130,7 @@ class ConfigTest {
         // Количество потоков нельзя определить по PNG однопоточного рендерера.
         CommandLine cli = Cli.create(System.err);
         cli.parseArgs(args);
-        ConfigCommands command = cli.getCommand();
+        GenerateCommands command = cli.getCommand();
         Config resolved = ConfigResolver.resolve(command.toRawConfig(), ConfigLoader.loadConfig(input));
         assertThat(resolved.threads()).isEqualTo(4);
         assertThat(resolved.seed()).isZero();

@@ -1,5 +1,6 @@
 package academy.moodcover.image;
 
+import academy.moodcover.config.Defaults;
 import java.awt.image.BufferedImage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -35,7 +36,24 @@ public class PixelBuffer {
         alpha[index] += 1;
     }
 
+    public void merge(PixelBuffer buffer) {
+        if (buffer == null) {
+            return;
+        }
+        LOG.info("Мерджим результаты");
+        for (int i = 0; i < r.length; i++) {
+            r[i] += buffer.r[i];
+            g[i] += buffer.g[i];
+            b[i] += buffer.b[i];
+            alpha[i] += buffer.alpha[i];
+        }
+    }
+
     public BufferedImage toImage() {
+        return toImage(Defaults.GAMMA);
+    }
+
+    public BufferedImage toImage(double gamma) {
         LOG.info("Начало сборки изображения по пикселям");
         BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
 
@@ -49,7 +67,7 @@ public class PixelBuffer {
             return image;
         }
 
-        double logMax = Math.log(maxHits);
+        double logMax = Math.log1p(maxHits);
 
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
@@ -62,14 +80,16 @@ public class PixelBuffer {
                 }
                 // Логарифмическая нормализация плотности
                 double brightness = Math.log1p(hits) / logMax;
+                // Гамма коррекция (<)
+                double corrected = Math.pow(brightness, 1.0 / gamma);
                 // Усредняем накопленные цвета
                 double red = r[index] / hits;
                 double green = g[index] / hits;
                 double blue = b[index] / hits;
                 // Применяем яркость
-                red *= brightness;
-                green *= brightness;
-                blue *= brightness;
+                red *= corrected;
+                green *= corrected;
+                blue *= corrected;
                 // Ограничиваем значения диапазоном 0-255
                 int ir = (int) Math.round(Math.clamp(red, 0, COLOR_CHANNEL));
                 int ig = (int) Math.round(Math.clamp(green, 0, COLOR_CHANNEL));

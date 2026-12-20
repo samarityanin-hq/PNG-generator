@@ -22,7 +22,15 @@ public final class MoodCoverService {
     public static int generate(RawConfig cli, RawConfig json) {
         Config config = ConfigResolver.resolve(cli, json);
         ConfigValidator.validate(config);
-        BufferedImage image = FlameRenderer.render(config, new Random(config.seed()));
+        BufferedImage image = null;
+        if (config.threads() == 1) {
+            LOG.info("Запущена генерация с 1 потоком");
+            image = FlameRenderer.render(config, new Random(config.seed()));
+        } else {
+            LOG.info("Запущена генерация с {} потокоми", config.threads());
+            image = FlameRenderer.multiThreadRender(config, new Random(config.seed()));
+        }
+
         try {
             PngWriter.write(image, config.output());
         } catch (IOException e) {

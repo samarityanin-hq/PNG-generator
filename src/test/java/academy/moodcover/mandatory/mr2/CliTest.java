@@ -3,7 +3,7 @@ package academy.moodcover.mandatory.mr2;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import academy.moodcover.cli.Cli;
-import academy.moodcover.cli.ConfigCommands;
+import academy.moodcover.cli.GenerateCommands;
 import academy.moodcover.config.RawConfig;
 import academy.moodcover.support.CliRunner;
 import academy.moodcover.transform.AffineParam;
@@ -28,7 +28,7 @@ class CliTest {
     void parsesTransformationLists() {
         CommandLine cli = Cli.create(System.err);
         cli.parseArgs("--functions", "swirl:1.5,heart:0.25", "--affine-params", "1,2,3,4,5,6;0.5,0,-1,0,0.5,1");
-        ConfigCommands command = cli.getCommand();
+        GenerateCommands command = cli.getCommand();
         RawConfig raw = command.toRawConfig();
 
         assertThat(raw.getFunctions())
