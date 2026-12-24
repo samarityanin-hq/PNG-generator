@@ -64,7 +64,7 @@ public final class ConfigValidator {
         }
     }
 
-    private static void checkAffineParams(List<AffineParam> params) {
+    static void checkAffineParams(List<AffineParam> params) {
         if (params.isEmpty()) {
             throw new ConfigValidationException("Список affineParams пуст");
         }
