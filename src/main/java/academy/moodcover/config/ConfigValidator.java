@@ -17,7 +17,6 @@ public final class ConfigValidator {
         checkSize(checked);
         checkIteration(checked);
         checkThreads(checked.threads());
-        checkAffineParams(checked.affineParams());
         checkOutput(checked.output().toString());
     }
 
@@ -33,6 +32,9 @@ public final class ConfigValidator {
             throw new ConfigValidationException(String.format(
                     "Размеры должны быть > 0, сейчас width=%d, height=%d", config.width(), config.height()));
         }
+        if ((long) config.width() * config.height() > Integer.MAX_VALUE) {
+            throw new ConfigValidationException("Слишком большое количество пикселей (width × height)");
+        }
     }
 
     private static void checkIteration(Config config) {
@@ -47,7 +49,7 @@ public final class ConfigValidator {
         }
     }
 
-    private static void checkAffineParams(List<AffineParam> params) {
+    static void checkAffineParams(List<AffineParam> params) {
         if (params.isEmpty()) {
             throw new ConfigValidationException("Список affineParams пуст");
         }

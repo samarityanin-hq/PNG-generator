@@ -24,14 +24,13 @@ public final class Cli {
     }
 
     private static int handleExceptions(Exception e, CommandLine commandLine, CommandLine.ParseResult parseRes) {
+        commandLine.getErr().println("Error: " + e.getMessage());
         if (e instanceof ConfigLoadException
                 || e instanceof ConfigValidationException
                 || e instanceof java.nio.file.InvalidPathException) {
-            commandLine.getErr().println("Error: " + e.getMessage());
             return EXIT_CONFIG_ERROR;
         }
 
-        commandLine.getErr().println("Error: " + e.getMessage());
         return EXIT_UNEXPECTED;
     }
 }

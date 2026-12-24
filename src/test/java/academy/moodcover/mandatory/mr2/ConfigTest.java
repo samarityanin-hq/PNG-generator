@@ -1,6 +1,7 @@
 package academy.moodcover.mandatory.mr2;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import academy.moodcover.cli.Cli;
 import academy.moodcover.cli.ConfigCommands;
@@ -8,17 +9,20 @@ import academy.moodcover.config.Config;
 import academy.moodcover.config.ConfigLoader;
 import academy.moodcover.config.ConfigResolver;
 import academy.moodcover.config.ConfigValidator;
+import academy.moodcover.config.Preset;
 import academy.moodcover.config.RawConfig;
 import academy.moodcover.image.ColorThemes;
 import academy.moodcover.support.CliRunner;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Locale;
 import javax.imageio.ImageIO;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import picocli.CommandLine;
 
@@ -150,11 +154,28 @@ class ConfigTest {
         assertRejected("missing", "--palette", "missing");
     }
 
+    @Test
+    void resolvedConfigCollectionsAreReadOnly() {
+        Config config = ConfigResolver.resolve(new RawConfig(), new RawConfig());
+        assertThatThrownBy(config.funcChances()::clear).isInstanceOf(UnsupportedOperationException.class);
+        assertThatThrownBy(config.affineParams()::clear).isInstanceOf(UnsupportedOperationException.class);
+        assertThatThrownBy(config.transforms()::clear).isInstanceOf(UnsupportedOperationException.class);
+    }
+
+    @Test
+    void oversizedImageIsRejectedBeforeAllocation() {
+        assertRejected("пикселей", "--width", "50000", "--height", "50000");
+    }
+
+    @Test
+    void requiredPresetsAreAvailable() {
+        assertThat(Preset.values()).contains(Preset.CHILL, Preset.ENERGY, Preset.FOCUS, Preset.PARTY);
+    }
+
     @ParameterizedTest
-    @ValueSource(
-            strings = {"chill", "party", "energy", "focus", "vortex", "bloom", "silk", "pulse", "orbit", "flare", "echo"
-            })
-    void builtInPresetsAreComplete(String name) {
+    @EnumSource(Preset.class)
+    void builtInPresetsAreComplete(Preset preset) {
+        String name = preset.name().toLowerCase(Locale.ROOT);
         RawConfig cli = new RawConfig();
         cli.setPreset(name);
         Config config = ConfigResolver.resolve(cli, new RawConfig());

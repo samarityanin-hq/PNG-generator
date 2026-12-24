@@ -37,25 +37,27 @@ public class ChaosGame {
     }
 
     // Алгоритм:
-    // Генерируем точку в диапозоне [-1,-1]
+    // Генерируем точку в диапазоне [-1, 1)
     // Генерируем цветовой индекс [0, 1]
     // Первые 20 шагов не рисуются и работают как прогрев
     public void run(PixelBuffer buffer) {
         LOG.info("Начало генерации");
         Palette palette = new Palette(config.theme());
-        Point point = new Point(random.nextDouble(-1, 1), random.nextDouble(-1, 1));
+        Point point = randomPoint();
         double colorIndex = random.nextDouble(0, 1);
 
         // На каждой итерации к точке применяем аффинное преобразование
         // и далее одно из нелинейных преобразований (у каждого нелин. преобр. есть свой вес -
         // вероятность его выпадения на каждом шаге)
         // т.к. цветовые индексы к функциям не были даны,я решил брать рандомно [0, 1].
-        for (long i = 0; i < config.iterations(); i++) {
+        for (long i = -WARM_UP_ITERATIONS; i < config.iterations(); i++) {
             double newColorIndex = random.nextDouble(0, 1);
             point = getFuncName().apply(affineTransform().transform(point));
             colorIndex = (colorIndex + newColorIndex) / 2;
-            RGB rgb = palette.colorAt(colorIndex);
-            if (i >= WARM_UP_ITERATIONS) { // после 20 начинается накопление пикселей в буфер
+            if (!Double.isFinite(point.x()) || !Double.isFinite(point.y())) {
+                point = randomPoint();
+            } else if (i >= 0) {
+                RGB rgb = palette.colorAt(colorIndex);
                 Optional<Pixel> pixel = toPixel(point);
                 pixel.ifPresent(value -> buffer.addColor(value, rgb));
             }
@@ -64,6 +66,10 @@ public class ChaosGame {
             }
         }
         LOG.info("Генерация завершена");
+    }
+
+    private Point randomPoint() {
+        return new Point(random.nextDouble(-1, 1), random.nextDouble(-1, 1));
     }
 
     private Optional<Pixel> toPixel(Point point) {

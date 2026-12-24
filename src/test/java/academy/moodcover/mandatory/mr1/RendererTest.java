@@ -9,6 +9,7 @@ import academy.moodcover.config.ConfigResolver;
 import academy.moodcover.config.RawConfig;
 import academy.moodcover.render.FlameRenderer;
 import academy.moodcover.transform.AffineParam;
+import academy.moodcover.transform.FlameFunction;
 import academy.moodcover.transform.Point;
 import academy.moodcover.transform.non.linear.transform.Handkerchief;
 import academy.moodcover.transform.non.linear.transform.Heart;
@@ -18,6 +19,7 @@ import academy.moodcover.transform.non.linear.transform.Sinusoidal;
 import academy.moodcover.transform.non.linear.transform.Spherical;
 import academy.moodcover.transform.non.linear.transform.Spiral;
 import academy.moodcover.transform.non.linear.transform.Swirl;
+import java.awt.Color;
 import java.awt.image.BufferedImage;
 import java.nio.file.Path;
 import java.util.List;
@@ -51,6 +53,7 @@ class RendererTest {
 
         // spherical: (x, y) / r^2; r^2 = 9 + 16 = 25 -> (3/25, 4/25)
         assertPoint(new Spherical(), new Point(3, 4), 0.12, 0.16);
+        assertPoint(new Spherical(), new Point(0, 0), 0, 0);
 
         // swirl: r^2 = pi/2, sin = 1, cos = 0 -> (x*1 - y*0, x*0 + y*1) при y = 0 это (x, 0)
         double x = Math.sqrt(Math.PI / 2);
@@ -70,6 +73,19 @@ class RendererTest {
         // spiral: theta = atan2(0, pi) = 0, r = pi
         // -> (1/pi)*(cos 0 + sin pi, sin 0 - cos pi) = (1/pi, 1/pi)
         assertPoint(new Spiral(), new Point(0, Math.PI), 1 / Math.PI, 1 / Math.PI);
+    }
+
+    @Test
+    void oneIterationAfterWarmupDrawsCenterPixel() {
+        RawConfig input = new RawConfig();
+        input.setWidth(8);
+        input.setHeight(8);
+        input.setIterations(1L);
+        input.setAffineParams(List.of(new AffineParam(0, 0, 0, 0, 0, 0)));
+        input.setFunctions(List.of(new FlameFunction("sinusoidal", 1)));
+        Config single = ConfigResolver.resolve(input, new RawConfig());
+        BufferedImage image = FlameRenderer.render(single, new Random(single.seed()));
+        assertThat(image.getRGB(4, 4)).isNotEqualTo(Color.BLACK.getRGB());
     }
 
     @Test

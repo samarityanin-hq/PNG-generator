@@ -8,27 +8,30 @@ import academy.moodcover.transform.non.linear.transform.Sinusoidal;
 import academy.moodcover.transform.non.linear.transform.Spherical;
 import academy.moodcover.transform.non.linear.transform.Spiral;
 import academy.moodcover.transform.non.linear.transform.Swirl;
+import java.util.Map;
+import java.util.function.Supplier;
 
 public final class TransformFactory {
+    private static final Map<String, Supplier<NonLinearTransform>> TRANSFORMS = Map.of(
+            "heart", Heart::new,
+            "spiral", Spiral::new,
+            "swirl", Swirl::new,
+            "spherical", Spherical::new,
+            "handkerchief", Handkerchief::new,
+            "sinusoidal", Sinusoidal::new,
+            "horseshoe", Horseshoe::new);
+
     private TransformFactory() {}
 
     public static NonLinearTransform getTransform(String name) {
-        return switch (name) {
-            case "heart" -> new Heart();
-            case "spiral" -> new Spiral();
-            case "swirl" -> new Swirl();
-            case "spherical" -> new Spherical();
-            case "handkerchief" -> new Handkerchief();
-            case "sinusoidal" -> new Sinusoidal();
-            case "horseshoe" -> new Horseshoe();
-            default -> throw new IllegalArgumentException("Неизвестная трансформация: " + name);
-        };
+        Supplier<NonLinearTransform> factory = TRANSFORMS.get(name);
+        if (factory == null) {
+            throw new IllegalArgumentException("Неизвестная трансформация: " + name);
+        }
+        return factory.get();
     }
 
     public static boolean isSupported(String name) {
-        return switch (name) {
-            case "heart", "spiral", "swirl", "spherical", "handkerchief", "sinusoidal", "horseshoe" -> true;
-            default -> false;
-        };
+        return TRANSFORMS.containsKey(name);
     }
 }

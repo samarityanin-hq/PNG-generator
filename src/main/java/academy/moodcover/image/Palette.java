@@ -6,7 +6,8 @@ public class Palette {
     private RGB[] table = new RGB[256];
 
     public Palette(ColorThemes theme) {
-        int m = theme.getColors().length;
+        RGB[] colors = theme.getColors();
+        int m = colors.length;
         for (int i = 0; i < table.length; i++) {
             double t = (double) i / COLOR_CHANNEL;
             double pos = t * (m - 1);
@@ -17,12 +18,11 @@ public class Palette {
 
             double s = pos - j;
 
-            RGB[] c = theme.getColors();
             int rounded = Math.toIntExact(Math.round(j));
             RGB rgb = new RGB(
-                    (int) ((1 - s) * c[rounded].r() + s * c[rounded + 1].r()),
-                    (int) ((1 - s) * c[rounded].g() + s * c[rounded + 1].g()),
-                    (int) ((1 - s) * c[rounded].b() + s * c[rounded + 1].b()));
+                    (int) ((1 - s) * colors[rounded].r() + s * colors[rounded + 1].r()),
+                    (int) ((1 - s) * colors[rounded].g() + s * colors[rounded + 1].g()),
+                    (int) ((1 - s) * colors[rounded].b() + s * colors[rounded + 1].b()));
             table[i] = rgb;
         }
     }

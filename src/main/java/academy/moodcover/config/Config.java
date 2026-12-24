@@ -20,4 +20,11 @@ public record Config(
         ColorThemes theme,
         List<FlameFunction> funcChances,
         List<AffineParam> affineParams,
-        Map<String, NonLinearTransform> transforms) {}
+        Map<String, NonLinearTransform> transforms) {
+    public Config {
+        ConfigValidator.checkAffineParams(affineParams);
+        funcChances = List.copyOf(funcChances);
+        affineParams = List.copyOf(affineParams);
+        transforms = Map.copyOf(transforms);
+    }
+}
